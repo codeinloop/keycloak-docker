@@ -1,0 +1,24 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:latest
+    container_name: keycloak
+    restart: unless-stopped
+    env_file:
+      - stack.env
+    command:
+      - start
+      - --cache=local
+      - --http-enabled=true
+      - --proxy-headers=xforwarded
+      - --spi-theme-cache-themes=true
+      - --spi-theme-cache-templates=true
+
+    ports:
+      - "7070:8080"
+
+    networks:
+      - keycloak-net
+
+networks:
+  keycloak-net:
+    driver: bridge
