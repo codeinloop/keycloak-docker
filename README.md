@@ -519,6 +519,7 @@ Este material foi criado pelo **CodeInLoop**, uma iniciativa educacional focada 
 
 - Blog: [codeinloop.com.br](https://codeinloop.com.br)
 - YouTube: [@codeinloopbr](https://www.youtube.com/@codeinloopbr)
+- E-mail: [contato@codeinloop.com.br](mailto:contato@codeinloop.com.br)
 
 ---
 
