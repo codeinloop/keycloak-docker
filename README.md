@@ -1,10 +1,10 @@
 # Keycloak com Docker - Material de Estudo
 
-> 📚 Material educacional sobre implementação de autenticação centralizada com Keycloak usando Docker e MariaDB.
+> Material educacional sobre implementação de autenticação centralizada com Keycloak usando Docker e MariaDB.
 
 Sistema de autenticação e autorização (SSO - Single Sign-On) usando Keycloak, preparado para rodar em produção com proxy reverso SSL e banco de dados externo.
 
-## 📖 Sobre este Projeto
+## Sobre este Projeto
 
 Este repositório foi criado como material de estudo para demonstrar uma implementação real e production-ready do Keycloak. Ideal para:
 
@@ -14,7 +14,7 @@ Este repositório foi criado como material de estudo para demonstrar uma impleme
 - Gerenciar variáveis de ambiente sensíveis
 - Arquitetura de microsserviços com autenticação
 
-## 🎯 O que é Keycloak?
+## O que é Keycloak?
 
 **Keycloak** é uma solução open-source de gerenciamento de identidade e acesso (IAM) que fornece:
 
@@ -24,7 +24,7 @@ Este repositório foi criado como material de estudo para demonstrar uma impleme
 - **Padrões modernos**: OAuth 2.0, OpenID Connect, SAML 2.0
 - **Interface administrativa**: Gerenciamento completo de usuários, roles e permissões
 
-## 📋 Pré-requisitos
+## Pré-requisitos
 
 Antes de começar, você precisa ter instalado:
 
@@ -40,7 +40,7 @@ Antes de começar, você precisa ter instalado:
 - **MariaDB/MySQL**: Persistência de dados (usuários, sessões, configurações)
 - **Proxy SSL**: Segurança com HTTPS e isolamento do Keycloak
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone o Repositório
 
@@ -88,7 +88,7 @@ GRANT ALL PRIVILEGES ON keycloak_db.* TO 'keycloak_user'@'%';
 FLUSH PRIVILEGES;
 ```
 
-**💡 Dica**: O charset `utf8mb4` é importante para suportar todos os caracteres Unicode, incluindo emojis.
+**Dica**: O charset `utf8mb4` é importante para suportar todos os caracteres Unicode, incluindo emojis.
 
 ### 4. Configure seu Proxy SSL
 
@@ -161,7 +161,7 @@ Abra seu navegador em: `https://sso.seudominio.com`
 - **Usuário**: Valor de `KC_BOOTSTRAP_ADMIN_USERNAME`
 - **Senha**: Valor de `KC_BOOTSTRAP_ADMIN_PASSWORD`
 
-## ⚙️ Configuração Detalhada
+## Configuração Detalhada
 
 ### Estrutura de Arquivos
 
@@ -178,17 +178,17 @@ keycloak-docker/
 
 | Variável | Descrição | Valor Padrão | Obrigatório |
 |----------|-----------|--------------|-------------|
-| `KC_BOOTSTRAP_ADMIN_USERNAME` | Usuário administrador inicial | `admin` | ✅ |
-| `KC_BOOTSTRAP_ADMIN_PASSWORD` | Senha do admin (use senha forte!) | - | ✅ |
-| `KC_DB` | Tipo do banco de dados | `mariadb` | ✅ |
-| `KC_DB_USERNAME` | Usuário do banco | - | ✅ |
-| `KC_DB_PASSWORD` | Senha do banco | - | ✅ |
-| `KC_DB_URL_HOST` | Host/IP do banco | - | ✅ |
-| `KC_DB_URL_PORT` | Porta do banco | `3306` | ❌ |
-| `KC_DB_DATABASE` | Nome do banco | - | ✅ |
-| `KC_PROXY_HEADERS` | Headers do proxy | `xforwarded` | ✅ |
-| `KC_HOSTNAME` | URL pública (com HTTPS) | - | ✅ |
-| `KC_CACHE` | Tipo de cache | `local` | ❌ |
+| `KC_BOOTSTRAP_ADMIN_USERNAME` | Usuário administrador inicial | `admin` | Sim |
+| `KC_BOOTSTRAP_ADMIN_PASSWORD` | Senha do admin (use senha forte!) | - | Sim |
+| `KC_DB` | Tipo do banco de dados | `mariadb` | Sim |
+| `KC_DB_USERNAME` | Usuário do banco | - | Sim |
+| `KC_DB_PASSWORD` | Senha do banco | - | Sim |
+| `KC_DB_URL_HOST` | Host/IP do banco | - | Sim |
+| `KC_DB_URL_PORT` | Porta do banco | `3306` | Não |
+| `KC_DB_DATABASE` | Nome do banco | - | Sim |
+| `KC_PROXY_HEADERS` | Headers do proxy | `xforwarded` | Sim |
+| `KC_HOSTNAME` | URL pública (com HTTPS) | - | Sim |
+| `KC_CACHE` | Tipo de cache | `local` | Não |
 
 ### Comandos Docker do Keycloak
 
@@ -209,7 +209,7 @@ command:
 - Keycloak roda HTTP internamente (mais rápido)
 - Usuários acessam via HTTPS no proxy
 
-## 🔧 Comandos Úteis
+## Comandos Úteis
 
 ### Gerenciamento do Container
 
@@ -259,9 +259,9 @@ mysqldump -u keycloak_user -p keycloak_db > backup_$(date +%Y%m%d_%H%M%S).sql
 mysql -u keycloak_user -p keycloak_db < backup_20241125_140000.sql
 ```
 
-**⚠️ Importante**: Faça backups regulares antes de atualizações!
+**Importante**: Faça backups regulares antes de atualizações!
 
-## 🏗️ Arquitetura
+## Arquitetura
 
 ```
 ┌─────────────────────────────────────────┐
@@ -298,9 +298,9 @@ mysql -u keycloak_user -p keycloak_db < backup_20241125_140000.sql
 3. **Banco externo**: Permite backups, replicação e clustering
 4. **Cache local**: Suficiente para instâncias únicas
 
-## 🔐 Segurança
+## Segurança
 
-### ✅ Boas Práticas Implementadas
+### Boas Práticas Implementadas
 
 - **SSL/TLS obrigatório** via proxy reverso
 - **Credenciais em arquivo não versionado** (`stack.env` no `.gitignore`)
@@ -308,7 +308,7 @@ mysql -u keycloak_user -p keycloak_db < backup_20241125_140000.sql
 - **Banco de dados externo** com autenticação
 - **Restart automático** do container
 
-### ⚠️ Checklist de Segurança
+### Checklist de Segurança
 
 Antes de usar em produção:
 
@@ -323,7 +323,7 @@ Antes de usar em produção:
 - [ ] Monitorar logs de acesso
 - [ ] Atualizar Keycloak regularmente
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Keycloak não inicia
 
@@ -394,7 +394,7 @@ docker compose down
 docker compose up -d
 ```
 
-## 📚 Primeiros Passos no Keycloak
+## Primeiros Passos no Keycloak
 
 ### 1. Criar um Realm
 
@@ -437,7 +437,7 @@ Endpoint de autorização:
 https://sso.seudominio.com/realms/minha-aplicacao/protocol/openid-connect/auth
 ```
 
-## 🤝 Como Contribuir
+## Como Contribuir
 
 Este é um projeto educacional e contribuições são bem-vindas!
 
@@ -445,7 +445,7 @@ Este é um projeto educacional e contribuições são bem-vindas!
 
 1. **Reportar bugs**: Abra uma issue descrevendo o problema
 2. **Sugerir melhorias**: Compartilhe ideias de features ou documentação
-3. **Corrigir erros**: Envie PRs com correções
+3. **Corrigir erros**: Envie merge requests com correções
 4. **Melhorar docs**: Ajude a deixar a documentação mais clara
 5. **Compartilhar casos de uso**: Conte como você está usando
 
@@ -456,7 +456,7 @@ Este é um projeto educacional e contribuições são bem-vindas!
 3. Faça suas alterações
 4. Commit: `git commit -m "Descrição clara da mudança"`
 5. Push: `git push origin feature/minha-contribuicao`
-6. Abra um Pull Request explicando suas mudanças
+6. Abra um merge request explicando suas mudanças
 
 ### Diretrizes
 
@@ -464,9 +464,9 @@ Este é um projeto educacional e contribuições são bem-vindas!
 - Teste suas alterações antes de enviar
 - Siga o estilo de código existente
 - Atualize a documentação se necessário
-- Uma mudança por PR (facilita review)
+- Uma mudança por merge request (facilita a revisão)
 
-## 📖 Recursos para Aprendizado
+## Recursos para Aprendizado
 
 ### Documentação Oficial
 
@@ -490,14 +490,14 @@ Este é um projeto educacional e contribuições são bem-vindas!
 - **Identity Provider (IdP)**: Provedor de identidade (Keycloak é um IdP)
 - **Service Provider (SP)**: Sua aplicação que confia no IdP
 
-## 📝 Versões e Compatibilidade
+## Versões e Compatibilidade
 
 - **Keycloak**: 26.4.5 (latest no momento da criação)
 - **MariaDB**: 10.x ou MySQL 8.x
 - **Docker**: 20.10+
 - **Docker Compose**: 2.0+
 
-## 📄 Licença
+## Licença
 
 Este projeto é de código aberto e está disponível sob a licença MIT.
 
@@ -511,19 +511,18 @@ of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction...
 ```
 
-## 🎓 Sobre o CodeInLoop
+## Sobre o CodeInLoop
 
 Este material foi criado pelo **CodeInLoop**, uma iniciativa educacional focada em compartilhar conhecimento sobre desenvolvimento de software, DevOps e boas práticas.
 
-### Links Úteis
+### Links
 
-- 🌐 Website: [codeinloop.com](https://codeinloop.com)
-- 📧 Email: contato@codeinloop.com
-- 💬 Discord: [Comunidade CodeInLoop](#)
+- Blog: [codeinloop.com.br](https://codeinloop.com.br)
+- YouTube: [@codeinloopbr](https://www.youtube.com/@codeinloopbr)
 
 ---
 
-## ❓ FAQ
+## FAQ
 
 ### Posso usar em produção?
 
@@ -564,6 +563,3 @@ Opções:
 
 **Última Atualização**: Novembro 2025  
 **Maintainer**: CodeInLoop Team  
-**Status**: ✅ Ativo e mantido
-
-Se este material foi útil, considere dar uma ⭐ no repositório!
