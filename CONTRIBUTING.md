@@ -1,6 +1,6 @@
 # Guia de Contribuição
 
-Obrigado por considerar contribuir com este projeto! 🎉
+Obrigado por considerar contribuir com este projeto!
 
 ## Como Contribuir
 
@@ -90,7 +90,7 @@ Tem uma ideia para melhorar o projeto? Abra uma issue com:
    git push origin feature/adicionar-suporte-postgres
    ```
 
-8. **Abra um Pull Request**
+8. **Abra um merge request**
    - Descreva o que mudou e por quê
    - Referencie issues relacionadas
    - Adicione screenshots se relevante
@@ -164,9 +164,9 @@ Usou este projeto de forma interessante? Compartilhe!
 - Atualize `stack.env.example`
 - Adicione à tabela de variáveis no README
 
-## Revisão de Pull Requests
+## Revisão de merge requests
 
-Ao revisar PRs, consideramos:
+Ao revisar merge requests, consideramos:
 
 1. **Funcionalidade**: Resolve o problema proposto?
 2. **Qualidade**: Código limpo e bem documentado?
@@ -185,33 +185,33 @@ Ao revisar PRs, consideramos:
 
 ### Comportamento Esperado
 
-✅ Seja respeitoso e profissional
-✅ Dê e receba feedback construtivo
-✅ Foque no problema, não na pessoa
-✅ Ajude novatos e compartilhe conhecimento
-✅ Aceite diferentes pontos de vista
+- Seja respeitoso e profissional
+- Dê e receba feedback construtivo
+- Foque no problema, não na pessoa
+- Ajude novatos e compartilhe conhecimento
+- Aceite diferentes pontos de vista
 
 ### Comportamento Inaceitável
 
-❌ Linguagem ofensiva ou discriminatória
-❌ Assédio de qualquer tipo
-❌ Ataques pessoais
-❌ Divulgação de informação privada
-❌ Conduta não profissional
+- Linguagem ofensiva ou discriminatória
+- Assédio de qualquer tipo
+- Ataques pessoais
+- Divulgação de informação privada
+- Conduta não profissional
 
 ## Dúvidas?
 
-- 📧 Email: contato@codeinloop.com
-- 💬 Abra uma issue com a tag `question`
-- 🌐 Visite: codeinloop.com
+- E-mail: [contato@codeinloop.com.br](mailto:contato@codeinloop.com.br)
+- Abra uma issue com o label `question`
+- Blog: [codeinloop.com.br](https://codeinloop.com.br)
 
 ## Reconhecimento
 
 Contribuidores serão creditados em:
-- Lista de contribuidores no GitHub/GitLab
+- Lista de contribuidores no GitLab
 - Seção de agradecimentos em releases
 - Menções em artigos relacionados
 
 ---
 
-Obrigado por contribuir! Cada contribuição, por menor que seja, faz diferença. 🚀
+Obrigado por contribuir! Cada contribuição, por menor que seja, faz diferença.
